@@ -3251,10 +3251,10 @@ func (d Decimal) Format(state fmt.State, verb rune) {
 	for range rsign {
 		if d.IsNeg() {
 			buf[pos] = '-'
-		} else if state.Flag(' ') {
-			buf[pos] = ' '
-		} else {
+		} else if state.Flag('+') {
 			buf[pos] = '+'
+		} else {
+			buf[pos] = ' '
 		}
 		pos--
 	}

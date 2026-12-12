@@ -8678,3 +8678,26 @@ var bexp = [...]*bint{
 	mustParseBint("363797094760880457928774382676018572989310125586408296287549241498281217782703355658"),
 	mustParseBint("988903031934694677056003096713803710140508260719933517340199715371109444700740600601"),
 }
+
+func TestDecimalFormatSignFlagPrecedence(t *testing.T) {
+	for _, tc := range []struct {
+		format string
+		value  float64
+	}{
+		{"%+ .2f", 1.25},
+		{"% +08.2f", 1.25},
+		{"%+ .2f", -1.25},
+		{"%+ .2f", 0},
+		{"% .2f", 1.25},
+		{"%+.2f", 1.25},
+	} {
+		d, err := NewFromFloat64(tc.value)
+		if err != nil {
+			t.Fatal(err)
+		}
+		want := fmt.Sprintf(tc.format, tc.value)
+		if got := fmt.Sprintf(tc.format, d); got != want {
+			t.Errorf("format %q applied to %v = %q, want %q", tc.format, tc.value, got, want)
+		}
+	}
+}
